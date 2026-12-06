@@ -2345,65 +2345,60 @@ h2 {
 .portfolio-video img{ transition:filter .3s ease; }
 .portfolio-video:hover img{ filter:brightness(0.7); }
 /* ============================================
-   FIRST STUDIOS — визуальный слой
-   Палитра и характер firststudios.co.uk.
-   Сетка секций не меняется.
+   FIRST STUDIOS — герой, кнопки, скругления
    ============================================ */
+:root {
+    --radius: 16px;
+    --radius-lg: 16px;
+}
+
 h2,
-.hero-title,
-.hero-h1 {
+.hero-title {
     text-transform: uppercase;
     letter-spacing: -0.03em;
 }
 
-.hero-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-        linear-gradient(100deg, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.82) 46%, rgba(10, 10, 10, 0.62) 100%),
-        url("static/img/2026.webp") center 18% / cover no-repeat;
+.navbar-container,
+.navbar-container:hover {
+    border-radius: 0;
+    margin: 0;
+    max-width: none;
+    background: #0a0a0a;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: none;
 }
 
-.animated-bg {
-    opacity: 0.28;
-}
-
-.hero-wrapper {
-    position: relative;
-    z-index: 1;
-}
-
-.hero-title__line2 {
-    background: none;
-    -webkit-text-fill-color: #ca0600;
-    color: #ca0600;
-    animation: none;
+.btn.order,
+.btn.calculate,
+.btn-ordr,
+.hero-more {
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    box-shadow: none;
 }
 
 .btn.order,
 .btn-ordr {
-    background: #ca0600;
-    border-color: #ca0600;
+    background: #e10600;
+    border: 1px solid #e10600;
     color: #fff;
-    box-shadow: none;
 }
 
 .btn.order:hover,
 .btn-ordr:hover {
-    background: #a10500;
-    border-color: #a10500;
+    background: #ff2a1a;
+    border-color: #ff2a1a;
     color: #fff;
     box-shadow: none;
 }
 
 .btn.calculate {
     background: transparent;
-    border-color: rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     color: #fff;
-    box-shadow: none;
 }
 
 .btn.calculate:hover {
@@ -2411,6 +2406,220 @@ h2,
     border-color: #fff;
     color: #fff;
     box-shadow: none;
+}
+
+.hero-section {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+}
+
+.hero-section::before,
+.animated-bg {
+    display: none;
+}
+
+.hero-stage {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 128px clamp(20px, 6vw, 88px) 140px;
+    overflow: hidden;
+}
+
+.hero-stage__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 12%;
+}
+
+.hero-stage__shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(8, 8, 8, 0.94) 0%, rgba(8, 8, 8, 0.78) 38%, rgba(8, 8, 8, 0.28) 68%, rgba(8, 8, 8, 0.5) 100%);
+}
+
+.hero-wrapper {
+    position: relative;
+    z-index: 1;
+    display: block;
+    max-width: 720px;
+    margin: 0;
+}
+
+.hero-content {
+    max-width: 640px;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.hero-kicker {
+    margin: 0 0 14px;
+    color: #e10600;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    margin: 0 0 16px;
+}
+
+.hero-title__line1,
+.hero-title__line2 {
+    display: block;
+    font-size: clamp(56px, 7.4vw, 96px);
+    line-height: 0.9;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    background: none;
+    animation: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+.hero-title__line1 {
+    color: #fff;
+}
+
+.hero-title__line2 {
+    color: #e10600;
+}
+
+.hero-description {
+    max-width: 460px;
+    margin: 0 0 16px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.hero-description strong {
+    color: #fff;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 0 0 22px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.hero-actions {
+    width: auto;
+    flex-wrap: wrap;
+}
+
+.hero-actions .btn {
+    min-width: 0;
+    width: auto;
+    padding: 14px 26px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.hero-more {
+    display: inline-block;
+    margin: 16px 0 22px;
+    color: #e10600;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.hero-more:hover {
+    color: #ff2a1a;
+}
+
+.hero-player {
+    border-radius: 16px;
+    max-width: 460px;
+}
+
+.hp-play {
+    border-radius: 50%;
+}
+
+.hero-services {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: -88px auto 28px;
+    padding: 0 24px;
+}
+
+.hero-service {
+    position: relative;
+    min-height: 220px;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    color: #fff;
+    text-decoration: none;
+    background-color: #141414;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-service::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.2) 58%);
+}
+
+.hero-service h3,
+.hero-service p,
+.hero-service span {
+    position: relative;
+    margin: 0;
+}
+
+.hero-service h3 {
+    font-family: 'Benzin', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.hero-service p {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+.hero-service span {
+    margin-top: 6px;
+    color: #e10600;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-service:hover span {
+    color: #ff2a1a;
 }
 
 .price-list {
@@ -2423,7 +2632,7 @@ h2,
 .price-card {
     background: rgba(16, 16, 16, 0.78);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 24px;
+    border-radius: 16px;
     padding: 22px 22px 18px;
     display: flex;
     flex-direction: column;
@@ -2465,8 +2674,63 @@ h2,
 }
 
 @media (max-width: 900px) {
-    .hero-section::before {
-        background: none;
+    .hero-section {
+        padding: 0;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .hero-stage {
+        min-height: 0;
+        display: block;
+        padding: 64px 0 0;
+    }
+
+    .hero-stage__photo {
+        position: relative;
+        height: 46vh;
+        object-position: center 12%;
+    }
+
+    .hero-stage__shade {
+        background: linear-gradient(to top, #0a0a0a 0%, rgba(8, 8, 8, 0.15) 42%, rgba(8, 8, 8, 0.25) 100%);
+    }
+
+    .hero-wrapper {
+        padding: 18px 20px 8px;
+    }
+
+    .hero-content,
+    .hero-description {
+        align-items: flex-start;
+        text-align: left;
+        max-width: 100%;
+    }
+
+    .hero-title__line1,
+    .hero-title__line2 {
+        font-size: clamp(46px, 14vw, 68px);
+    }
+
+    .hero-actions {
+        width: 100%;
+    }
+
+    .btn-ordr {
+        font-size: 11px;
+        padding: 8px 12px;
+        letter-spacing: 0.04em;
+    }
+
+    .logo {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .hero-services {
+        grid-template-columns: 1fr;
+        margin: 20px 16px 28px;
+        padding: 0;
     }
 }
 
