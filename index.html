@@ -28,8 +28,8 @@
     <link rel="preload" href="static/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="static/fonts/Benzin-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="style.css" as="style">
-    <link rel="stylesheet" href="style.css"> </head>
-    <link rel="stylesheet" href="calc.css">
+    <link rel="stylesheet" href="style.css">
+</head>
 
 <body>
     <header class="navbar">
@@ -68,44 +68,62 @@
     </div>
     <main id="main-content">
     <section id="home" class="hero-section">
-        <div class="animated-bg"><svg viewBox="0 0 1200 800" preserveAspectRatio="none"><g class="wave wave1"> <path d="M0,350 C300,200 900,400 1200,150"/> </g><g class="wave wave2"> <path d="M0,450 C300,350 900,450 1200,250"/> </g><g class="wave wave3"> <path d="M0,550 C300,400 900,500 1200,350"/> </g><g class="wave wave4"> <path d="M0,650 C300,450 900,550 1200,450"/> </g><g class="wave wave5"> <path d="M0,750 C300,500 900,600 1200,550"/> </g></svg></div>
-        <div
-            class="hero-wrapper">
-            <div class="hero-content">
-                <h1 class="hero-h1">Озвучка текста и видео диктором онлайн</h1>
-                <p class="hero-title"><span class="hero-title__line1">НУЖНА </span><span class="hero-title__line2" data-text="ОЗВУЧКА?">ОЗВУЧКА?</span></p>
-                <p class="hero-posttitle"><span class="hero-posttitle__name">Антон Малютин </span><span class="hero-posttitle__role">Диктор и актёр озвучивания</span></p>
-                <p class="hero-description"> Ищете где заказать озвучку текста диктором онлайн на русском или английском языке? Профессиональная озвучка для рекламы, автоответчика, IVR, YouTube-роликов, инструкций, обучающих курсов и корпоративных презентаций. Перевод и закадровое
-                    озвучивание видео, дубляж. <strong>Живой голос без нейросетей</strong>. </p>
-                <div class="hero-player" id="heroDemo">
-                    <button class="hp-play" id="hpPlay" type="button" aria-label="Воспроизвести">
-                        <svg class="hp-ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                        <svg class="hp-ico-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-                    </button>
-                    <div class="hp-body">
-                        <div class="hp-top">
-                            <span class="hp-label"><span class="hp-dot"></span>Демо голоса</span>
-                            <div class="hp-lang" id="hpLang" data-lang="ru">
-                                <span class="hp-pill"></span>
-                                <button data-l="ru" class="on" type="button">RU</button>
-                                <button data-l="en" type="button">EN</button>
+        <div class="hero-stage">
+            <img class="hero-stage__photo" src="static/img/2026.webp" srcset="static/img/2026-sm.webp 440w, static/img/2026.webp 986w" sizes="100vw" alt="Антон Малютин — диктор и актёр озвучивания" width="986" height="1173" fetchpriority="high">
+            <div class="hero-stage__shade"></div>
+            <div class="hero-wrapper">
+                <div class="hero-content">
+                    <p class="hero-kicker">Антон Малютин · диктор</p>
+                    <h1 class="hero-title"><span class="hero-title__line1">Нужна</span><span class="hero-title__line2">озвучка?</span></h1>
+                    <p class="hero-description">Реклама, автоответчики, IVR, YouTube, дубляж и перевод. Русский и английский. <strong>Живой голос, без нейросетей.</strong></p>
+                    <p class="hero-meta"><span>6+ лет</span><span>8 500 озвучек</span><span>RU / EN</span></p>
+                    <div class="hero-actions hero-row">
+                        <a href="#" onclick="showContactModal(); return false;" class="btn large equal order"><span class="btn-text-full">Заказать озвучку →</span><span class="btn-text-short">Заказать</span></a>
+                        <a href="#pricing" class="btn large equal calculate"><span class="btn-text-full">Смотреть прайс</span><span class="btn-text-short">Прайс</span></a>
+                    </div>
+                    <a href="#" class="hero-more" onclick="showContactModal(); return false;">Бесплатное демо вашего текста&nbsp;→</a>
+                    <div class="hero-player" id="heroDemo">
+                        <button class="hp-play" id="hpPlay" type="button" aria-label="Воспроизвести">
+                            <svg class="hp-ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            <svg class="hp-ico-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                        </button>
+                        <div class="hp-body">
+                            <div class="hp-top">
+                                <span class="hp-label"><span class="hp-dot"></span>Демо голоса</span>
+                                <div class="hp-lang" id="hpLang" data-lang="ru">
+                                    <span class="hp-pill"></span>
+                                    <button data-l="ru" class="on" type="button">RU</button>
+                                    <button data-l="en" type="button">EN</button>
+                                </div>
+                            </div>
+                            <div class="hp-wave" id="hpWave"></div>
+                            <div class="hp-bottom">
+                                <span class="hp-cur" id="hpCur">0:00</span>
+                                <span class="hp-dur" id="hpDur">0:00</span>
                             </div>
                         </div>
-                        <div class="hp-wave" id="hpWave"></div>
-                        <div class="hp-bottom">
-                            <span class="hp-cur" id="hpCur">0:00</span>
-                                <span class="hp-dur" id="hpDur">0:00</span>
-                        </div>
+                        <audio id="hpAudio" preload="none"></audio>
                     </div>
-                    <audio id="hpAudio" preload="none"></audio>
                 </div>
-                    
-
-
-                <div class="hero-actions hero-row"><a href="#pricing" class="btn large equal calculate"><span class="btn-text-full">Рассчитать стоимость</span><span class="btn-text-short">Стоимость</span></a><a href="#" onclick="showContactModal(); return false;" class="btn large equal order"><span class="btn-text-full">Заказать озвучку</span><span class="btn-text-short">Заказать</span></a></div>
             </div>
-            <div class="hero-media"> <img src="static/img/2026.webp" srcset="static/img/2026-sm.webp 440w, static/img/2026.webp 986w" sizes="(max-width: 900px) 220px, 600px" alt="Антон Малютин — диктор и актёр озвучивания" class="hero-media__img" width="986" height="1173" fetchpriority="high">                </div>
-            </div>
+        </div>
+        <div class="hero-services">
+            <a class="hero-service" href="#pricing" style="background-image:url('vid/1.webp')">
+                <h3>Озвучка текста</h3>
+                <p>Реклама, курсы, IVR и презентации</p>
+                <span>Смотреть прайс →</span>
+            </a>
+            <a class="hero-service" href="#portfolio" style="background-image:url('vid/6.webp')">
+                <h3>Дубляж</h3>
+                <p>Голос в ролике и синхронизация с картинкой</p>
+                <span>Примеры работ →</span>
+            </a>
+            <a class="hero-service" href="#about" style="background-image:url('vid/5.webp')">
+                <h3>Перевод</h3>
+                <p>Закадровый голос, русский и английский</p>
+                <span>Подробнее →</span>
+            </a>
+        </div>
     </section>
     <section id="about" class="about">
         <div class="about-wrapper">
@@ -256,103 +274,53 @@
     <section id="pricing" class="pricing">
         <div class="pricing-wrapper">
             <h2>Стоимость</h2>
-            <p class="section-subtext"> Калькулятор стоимости озвучки текста, видео, перевода и прочих услуг. Если запутались, напишите мне! </p>
-            
-<div class="panel" id="panel">
-  <div class="panel-head">
-    <h2>Калькулятор стоимости</h2>
-    <p>Чем больше объём — тем выгоднее тариф</p>
-  </div>
-
-  <div class="svc-tabs" id="svcTabs"><div class="svc-lens" id="svcLens"></div></div>
-
-  <div class="grid">
-    <div class="calc">
-      <div class="calc-top">
-        <h3 id="calcTitle">Озвучка текста</h3>
-        <span class="chip" id="calcChip">от 500 ₽</span>
-      </div>
-
-      <div class="field" id="field">
-        <textarea class="area" id="area" placeholder="Вставьте или введите текст в данное поле."></textarea>
-        <button class="paste" id="paste">Вставить</button>
-        <div class="minwrap" id="minwrap">
-          <div class="stepper">
-            <span class="stepper-label">Длительность видео, мин</span>
-            <div class="stepper-ctrl">
-              <button class="step-btn" id="minMinus" type="button" aria-label="Минус минута">&minus;</button>
-              <input type="number" class="min-input" id="minInput" min="0" placeholder="0">
-              <button class="step-btn" id="minPlus" type="button" aria-label="Плюс минута">+</button>
+            <p class="section-subtext">Ориентиры по услугам. Точную сумму называю после текста. Прайс тестовый.</p>
+            <div class="price-list">
+                <article class="price-card">
+                    <h3>Реклама, Shorts, TikTok</h3>
+                    <p>Один текст до 120 слов, около минуты.</p>
+                    <strong>от 500 ₽</strong>
+                </article>
+                <article class="price-card">
+                    <h3>Озвучка текста</h3>
+                    <p>До 240 слов, около 2 минут. 250 ₽/мин.</p>
+                    <strong>от 500 ₽</strong>
+                </article>
+                <article class="price-card">
+                    <h3>Длинный текст</h3>
+                    <p>До 1200 слов, около 10 минут. 200 ₽/мин.</p>
+                    <strong>от 2 000 ₽</strong>
+                </article>
+                <article class="price-card">
+                    <h3>Текст XXXL</h3>
+                    <p>До 2040 слов, около 17 минут. 167 ₽/мин.</p>
+                    <strong>от 2 900 ₽</strong>
+                </article>
+                <article class="price-card">
+                    <h3>Дубляж</h3>
+                    <p>До 60 слов, около 30 секунд. 1000 ₽/мин.</p>
+                    <strong>от 500 ₽</strong>
+                </article>
+                <article class="price-card">
+                    <h3>Видео с синхронизацией</h3>
+                    <p>Ролик до 100 секунд. 300 ₽/мин.</p>
+                    <strong>от 500 ₽</strong>
+                </article>
+                <article class="price-card">
+                    <h3>Перевод и озвучка</h3>
+                    <p>Русский и английский, до 2 минут. 450 ₽/мин.</p>
+                    <strong>от 900 ₽</strong>
+                </article>
+                <article class="price-card">
+                    <h3>Говорящая голова</h3>
+                    <p>Запись на камеру, до 600 слов. 1000 ₽/мин.</p>
+                    <strong>от 6 000 ₽</strong>
+                </article>
             </div>
-          </div>
-          <p class="min-hint">Кнопками ±1 минута или введите число вручную. Округляйте в большую сторону: 6 мин 3 сек → 7 минут.</p>
-        </div>
-      </div>
-
-      <div class="ladder-wrap">
-        <div class="ladder-top">
-          <span class="ladder-now" id="ladderNow">Введите объём</span>
-          <span class="ladder-hint" id="ladderHint"></span>
-        </div>
-        <div class="ladder" id="ladder"></div>
-        <div class="ladder-axis"><span>0</span><span id="axisMax"></span></div>
-        <p class="ladder-note" id="ladderNote">Хронометраж текста является приблизительным и служит для расчёта стоимости. Длительность итоговой записи может отличаться в зависимости от языка озвучивания, сложности текста и темпа начитки. Стоимость считается по минутам, из расчёта 1 минута = 125 слов.</p>
-      </div>
-
-      <div class="calc-bottom">
-      <div class="extras-title">Дополнительные услуги</div>
-      <div class="sub-row" id="transRow">
-        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7"/><path d="M8 4.5C8 9 6 13 3 15.5"/><path d="M5 10.5c1.8 2.2 4 3.8 6.5 4.8"/><path d="M13.5 20l4-9 4 9"/><path d="M15 16.5h5"/></svg></span>
-        <div class="sub-info"><span class="sub-title">Перевод</span><span class="sub-price" id="transPrice">RU ↔ EN</span></div>
-        <div class="sub-toggle" id="transToggle" data-on="false" role="switch" aria-checked="false"><span class="sub-pill"></span></div>
-      </div>
-      <div class="sub-row" id="subRow">
-        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8.5 11.3a1.7 1.7 0 0 0-2.9 1.2 1.7 1.7 0 0 0 2.9 1.2"/><path d="M14.5 11.3a1.7 1.7 0 0 0-2.9 1.2 1.7 1.7 0 0 0 2.9 1.2"/></svg></span>
-        <div class="sub-info"><span class="sub-title">Субтитры к видео</span><span class="sub-price">+100 ₽/мин</span></div>
-        <div class="sub-toggle" id="subToggle" data-on="false" role="switch" aria-checked="false">
-          <span class="sub-pill"></span>
-        </div>
-      </div>
-
-      <div class="sub-row show" id="urgRow">
-        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-        <div class="sub-info"><span class="sub-title">Срочность</span><span class="sub-price">В течение 24 часов</span></div>
-        <div class="sub-toggle" id="urgToggle" data-on="false" role="switch" aria-checked="false">
-          <span class="sub-pill"></span>
-        </div>
-      </div>
-
-      <div class="pay">
-        <div class="price-line">
-          <div class="price-meta">
-            <span class="lbl" id="priceLbl">Стоимость</span>
-            <span class="deadline" id="deadline"></span>
-          </div>
-          <span class="price-wrap" id="priceWrap">
-            <span class="price-val idle" id="priceVal">— <small>₽</small></span>
-            <span class="info-pop" id="costPop"></span>
-          </span>
-        </div>
-        <div class="hook-icon" id="hookIcon" aria-label="Особые условия для большого заказа">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
-          <span class="hook-tip">Нужна постоянная озвучка для канала? Или у Вас большой заказ и ограничен бюджет? Напишите мне — обсудим индивидуальные условия!</span>
-        </div>
-        <button class="cta" id="cta" disabled>Заказать →</button>
-      </div>
-
-      <div class="hook" id="hook">
-        <span class="hook-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
-        <span class="hook-text">Нужна постоянная озвучка для канала? Или у Вас большой заказ и ограничен бюджет? Напишите мне — обсудим индивидуальные условия!</span>
-      </div>
-
-      </div>
-    </div>
-  </div>
-
-  <div class="panel-foot">© Антон Малютин (malyutinvoice), 2026</div>
-            
+            <p class="price-note">Тестовый прайс. Итог зависит от объёма, языка и срочности. Напишите, посчитаю ваш текст.</p>
         </div>
     </section>
+
     <section id="reviews" class="reviews">
         <div class="reviews-wrapper">
             <h2>Отзывы</h2>
@@ -486,7 +454,7 @@
                         <p><strong>От чего зависят сроки?</strong></p>
                         <p>Три главных фактора: объём текста, сложность проекта и моя текущая загрузка. Если это масштабная задача (аудиокнига, многочасовой курс), заранее согласуем реалистичные сроки.</p>
                         <p><strong>Нужно срочно?</strong></p>
-                        <p>Есть опция «Срочный заказ» в калькуляторе - ваш проект переместится в приоритетную очередь. Напишите, обсудим возможность ускорения!</p>
+                        <p>Срочный заказ возможен: напишите, и проект встанет в приоритетную очередь, если день свободен. Напишите, обсудим возможность ускорения!</p>
                         <p><strong>Всегда предсказуемо:</strong> После оценки проекта назову точную дату готовности, на которую можно рассчитывать.</p>
                     </div>
                 </div>
@@ -638,7 +606,6 @@
         </div>
     </div>
 </div>
-<script src="static/js/calc.js" defer></script>
 <script src="static/js/main.js" defer></script>
 <script type="application/ld+json">
     {
@@ -680,7 +647,7 @@
       "name": "В какие сроки записывается озвучка и можно ли заказать срочно?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Стараюсь работать максимально быстро, чтобы вы получили готовую озвучку текста без лишнего ожидания.</p><p><strong>Стандартные сроки:</strong> Обычно озвучка текстов, рекламных роликов и видео готова на следующий день после заказа (кроме выходных).</p><p><strong>От чего зависят сроки?</strong></p><p>Три главных фактора: объём текста, сложность проекта и моя текущая загрузка. Если это масштабная задача (аудиокнига, многочасовой курс), заранее согласуем реалистичные сроки.</p><p><strong>Нужно срочно?</strong></p><p>Есть опция «Срочный заказ» в калькуляторе - ваш проект переместится в приоритетную очередь. Напишите, обсудим возможность ускорения!</p><p><strong>Всегда предсказуемо:</strong> После оценки проекта назову точную дату готовности, на которую можно рассчитывать.</p>"
+        "text": "<p>Стараюсь работать максимально быстро, чтобы вы получили готовую озвучку текста без лишнего ожидания.</p><p><strong>Стандартные сроки:</strong> Обычно озвучка текстов, рекламных роликов и видео готова на следующий день после заказа (кроме выходных).</p><p><strong>От чего зависят сроки?</strong></p><p>Три главных фактора: объём текста, сложность проекта и моя текущая загрузка. Если это масштабная задача (аудиокнига, многочасовой курс), заранее согласуем реалистичные сроки.</p><p><strong>Нужно срочно?</strong></p><p>Срочный заказ возможен: напишите, и проект встанет в приоритетную очередь, если день свободен. Напишите, обсудим возможность ускорения!</p><p><strong>Всегда предсказуемо:</strong> После оценки проекта назову точную дату готовности, на которую можно рассчитывать.</p>"
       }
     },
     {
